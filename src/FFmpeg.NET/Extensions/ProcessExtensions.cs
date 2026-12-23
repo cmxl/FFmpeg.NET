@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -30,6 +31,10 @@ namespace FFmpeg.NET.Extensions
 					catch (InvalidOperationException)
 					{
 						// If the process doesn't exist anymore, ignore it.
+					}
+					catch (IOException)
+					{
+						// The standard input pipe can already be closed when the process has exited; ignore it.
 					}
 					finally
 					{
